@@ -192,7 +192,7 @@ struct TrackpadDiagram:View {
     @ObservedObject var preview=ContactPreview.shared
     @Environment(\.colorScheme) var scheme
     private func dot(_ point:CGPoint,_ size:CGSize,_ live:Bool)->some View {
-        let diameter:CGFloat = live ? 13 : min(13,size.width*width/250,size.height*depth/115)
+        let diameter:CGFloat = live ? 13 : min(13,size.width*CGFloat(width)/250,size.height*CGFloat(depth)/115)
         return Circle().fill(live ? Color.orange:Color.white)
             .overlay(Circle().stroke(live ? Color.white:Color.accentColor,lineWidth:1.5))
             .frame(width:diameter,height:diameter).shadow(color:.black.opacity(0.24),radius:2,y:1)
@@ -201,7 +201,7 @@ struct TrackpadDiagram:View {
     var body:some View {
         GeometryReader { geo in
             let size=geo.size
-            let w=size.width*width/100,h=size.height*depth/100
+            let w=size.width*CGFloat(width)/100,h=size.height*CGFloat(depth)/100
             let box=RoundedRectangle(cornerRadius:13,style:.continuous)
             ZStack(alignment:.topLeading) {
                 box.fill(LinearGradient(colors:scheme == .dark ? [Color(white:0.29),Color(white:0.21)] : [Color(white:0.95),Color(white:0.86)],startPoint:.top,endPoint:.bottom))
@@ -218,9 +218,9 @@ struct TrackpadDiagram:View {
                     dot(CGPoint(x:x,y:y),size,false)
                     dot(CGPoint(x:x-gap,y:y),size,false)
                     Path { p in
-                        let xx=center*size.width
+                        let xx=CGFloat(center)*size.width
                         let top=h/2+11
-                        let bottom=top+3*step*size.height/100
+                        let bottom=top+3*CGFloat(step)*size.height/100
                         p.move(to:CGPoint(x:xx,y:top));p.addLine(to:CGPoint(x:xx,y:bottom))
                         p.addLines([CGPoint(x:xx-4,y:bottom-4),CGPoint(x:xx,y:bottom),CGPoint(x:xx+4,y:bottom-4)])
                     }.stroke(Color.accentColor,style:StrokeStyle(lineWidth:2,lineCap:.round,lineJoin:.round))
