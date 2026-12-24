@@ -1,10 +1,33 @@
-# Deck for macOS
+<h1 align="center">Deck for macOS</h1>
+
+<p align="center">
+  <a href="https://github.com/Ursu98/deck-macos/releases/download/v1.0.14/Deck-1.0.14-universal.dmg"><img src="download.svg" alt="Download Deck 1.0.14 for macOS (universal DMG)" width="328"></a>
+  <br>
+  <strong>1.0.14 · macOS 14+ · Apple silicon and Intel</strong>
+  <br>
+  <a href="#install-deck">Install</a> · <a href="#if-macos-blocks-deck">Blocked by macOS?</a> · <a href="https://github.com/Ursu98/deck-macos/releases/tag/v1.0.14">Release notes and SHA-256</a>
+</p>
 
 Switch directly to a window, even when several belong to the same app. Hold **⌘**, press **Tab**, then type part of a window title. Release **⌘** to switch or press **Esc** to cancel.
 
 ![Illustration of Deck filtering a sample list of windows by title](docs/classic.svg)
 
-**macOS 14+ · Apple silicon and Intel · Swift, AppKit and SwiftUI**
+## Install Deck
+
+1. Open the downloaded DMG. Quit other window switchers and back up any previous copy of Deck.
+2. Drag **Deck** to **Applications**, eject the disk image, then open **Deck** from Applications.
+3. In **System Settings → Privacy & Security → Accessibility**, enable Deck. Screen Recording is optional for thumbnails.
+4. Look for Deck in the menu bar. Hold **⌘** and press **Tab** to try it.
+
+## If macOS blocks Deck
+
+This release is ad hoc signed and has not been notarized by Apple. If macOS says it cannot verify the developer or check Deck for malicious software, only continue if you trust the download from this repository.
+
+1. Try opening Deck from **Applications** once, then dismiss the warning.
+2. Open **System Settings → Privacy & Security**. Scroll down to **Security** and find the message about Deck.
+3. Click **Open Anyway** next to Deck, authenticate if asked, then click **Open** in the confirmation dialog.
+
+Leave Gatekeeper enabled. If macOS reports malware or says the app is damaged, stop and do not override that warning. See [Apple’s guide to opening apps safely](https://support.apple.com/en-us/102445).
 
 ## Pick your switcher
 
@@ -17,9 +40,9 @@ Switch directly to a window, even when several belong to the same app. Hold **�
 
 Use **Shift** to cycle backwards. Use **⌘ + grave accent** to cycle within one app. Settings include customizable shortcuts, filters, search aliases, optional typo matching and a separate Option-Tab mode. The interface supports English, Russian and Romanian.
 
-## Build and run
+## Build from source
 
-This is a source preview based on Deck 1.0.14. Use a Mac with a recent Swift toolchain and macOS SDK. Install Apple's command line tools with `xcode-select --install` if needed. From the repository root run
+Deck uses Swift, AppKit and SwiftUI. Use a Mac with a recent Swift toolchain and macOS SDK. Install Apple's command line tools with `xcode-select --install` if needed. From the repository root run
 
 ```sh
 ./build.sh
