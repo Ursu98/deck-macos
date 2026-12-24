@@ -17,7 +17,10 @@ struct Entry {
     func matches(_ other: Entry) -> Bool {
         app.processIdentifier == other.app.processIdentifier && window == other.window
     }
-    var isPreferences: Bool { app == .current && title == "Настройки" }
+    private(set) var isPreferences = false
+    static func settings(_ window:NSWindow) -> Entry {
+        Entry(app:.current, window:nil, title:tr("Настройки"), minimized:window.isMiniaturized, isPreferences:true)
+    }
     func focus() {
         if isPreferences { pilot.preferences(); return }
         if app.isHidden { app.unhide() }
@@ -42,7 +45,7 @@ final class Catalog {
         let old = entries.firstIndex(where: { $0.isPreferences })
         if let old { entries.remove(at:old) }
         guard let w = settingsWindow, w.isVisible || w.isMiniaturized else { return }
-        let entry = Entry(app:.current, window:nil, title:"Настройки", minimized:w.isMiniaturized)
+        let entry = Entry.settings(w)
         entries.insert(entry,at:active ? 0 : min(old ?? entries.count,entries.count))
     }
     private var scanning=false
@@ -82,7 +85,7 @@ final class Catalog {
     private func apply(_ fresh:[Entry]) {
         var result=fresh.filter{!$0.app.isTerminated}
         if let w=settingsWindow, w.isVisible || w.isMiniaturized {
-            result.append(Entry(app:.current,window:nil,title:"Настройки",minimized:w.isMiniaturized))
+            result.append(Entry.settings(w))
         }
         let previous = entries
         entries = result.sorted { a,b in
@@ -292,7 +295,7 @@ final class ClassicPanel: NSPanel {
             contentView?.layer?.cornerRadius=8
             searchLabel.isHidden=true
             if tiles.superview == nil { contentView!.addSubview(tiles) }
-            title = "Deck — Миниатюры (снимков: " + String(session.images.count) + ")"
+            title = "Deck — " + tr("Миниатюры") + " (" + String(session.images.count) + ")"
             tiles.choose=list.choose
             tiles.step=list.step
             tiles.selection=index
@@ -354,9 +357,37 @@ final class Pilot: NSObject, NSApplicationDelegate {
     var paused = false
     var ticks = 0
     let state = NSMenuItem()
+    func makeStatusMenu() -> NSMenu {
+        let menu = NSMenu()
+        menu.addItem(state)
+        func add(_ key:String, _ action:Selector, shortcut:String = "") {
+            let item = menu.addItem(withTitle:tr(key),action:action,keyEquivalent:shortcut)
+            item.target = self
+            item.representedObject = key
+        }
+        add("Настройки…",#selector(preferences),shortcut:",")
+        add("Показать Sidebar",#selector(showSide))
+        add("Настройки Sidebar…",#selector(sideSettings))
+        add("Показать Classic",#selector(demo))
+        add("Универсальный доступ…",#selector(settings))
+        add("Приостановить ⌘ Tab",#selector(toggle(_:)))
+        menu.addItem(.separator())
+        add("Завершить Deck",#selector(quit))
+        return menu
+    }
+
+    func refreshLanguage() {
+        for item in status.menu?.items ?? [] {
+            if let key = item.representedObject as? String { item.title = tr(key) }
+        }
+        prefs?.title = tr("Deck — Настройки")
+        catalog.syncPreferences()
+        sidebar.changed = true
+    }
+
     func applicationDidFinishLaunching(_ notification:Notification) {
-        let preferred = Locale.preferredLanguages.first?.prefix(2) ?? "en"
-        defaults.register(defaults:["language": preferred == "ru" || preferred == "ro" ? String(preferred) : "en","groupCount":3,"tabKey":48,"localKey":50,"searchCode":49])
+        let preferred = DeckLanguages.preferred(Locale.preferredLanguages)
+        defaults.register(defaults:["language": preferred,"groupCount":3,"tabKey":48,"localKey":50,"searchCode":49])
         sidebar.start()
         for (key,old) in [("tileAlpha","customOpacity"),("tileOpacity","panelOpacity"),("tileHints","hints"),("tileButtons","buttons"),("tileBadges","badges"),("sideBadges","badges")] where defaults.object(forKey:key)==nil {
             defaults.set(defaults.object(forKey:old) ?? (old=="panelOpacity" ? 1 : old=="customOpacity" && on("customSize") ? 1:0),forKey:key)
@@ -369,21 +400,7 @@ final class Pilot: NSObject, NSApplicationDelegate {
             status.button?.image = image
             status.button?.setAccessibilityLabel("Deck")
         }
-        let menu = NSMenu()
-        menu.addItem(state)
-        func add(_ name:String,_ action:Selector) {
-            menu.addItem(withTitle:name,action:action,keyEquivalent:"").target = self
-        }
-        let prefItem = menu.addItem(withTitle:tr("Настройки…"),action:#selector(preferences),keyEquivalent:",")
-        prefItem.target = self
-        add(tr("Показать Sidebar"),#selector(showSide))
-        add(tr("Настройки Sidebar…"),#selector(sideSettings))
-        add(tr("Показать Classic"),#selector(demo))
-        add(tr("Универсальный доступ…"),#selector(settings))
-        add(tr("Приостановить ⌘ Tab"),#selector(toggle(_:)))
-        menu.addItem(.separator())
-        add(tr("Завершить Deck"),#selector(quit))
-        status.menu = menu
+        status.menu = makeStatusMenu()
         tick()
         Timer.scheduledTimer(withTimeInterval:0.25,repeats:true) { _ in self.tick() }
         if CommandLine.arguments.contains("--preview") { demo() }
@@ -639,7 +656,7 @@ final class Pilot: NSObject, NSApplicationDelegate {
             session.changed = { [weak self,weak session] in
                 guard let session else {return}
                 self?.panels.forEach {
-                    $0.title = "Deck — Миниатюры (снимков: " + String(session.images.count) + ")"
+                    $0.title = "Deck — " + tr("Миниатюры") + " (" + String(session.images.count) + ")"
                     $0.tiles.needsDisplay=true
                 }
             }
@@ -669,7 +686,7 @@ final class Pilot: NSObject, NSApplicationDelegate {
                 }
                 panels.append(panel)
             }
-            panels[i].show(items,index,on:screen,query:!digits.isEmpty ? ("№ "+digits+(invalidNumber ? " — нет окна":"")) : forceSearch && query.isEmpty ? "…" : query,session:snapshots)
+            panels[i].show(items,index,on:screen,query:!digits.isEmpty ? ("№ "+digits+(invalidNumber ? " — " + tr("Нет совпадений"):"")) : forceSearch && query.isEmpty ? "…" : query,session:snapshots)
         }
     }
     func finish(_ commit:Bool) {
@@ -714,7 +731,7 @@ if CommandLine.arguments.contains("--sample") {
     let apps = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }
     guard !apps.isEmpty else { exit(1) }
     let entries = apps.prefix(15).enumerated().map {
-        Entry(app:$0.element,window:nil,title:"Пример окна " + String($0.offset+1),minimized:false)
+        Entry(app:$0.element,window:nil,title:loc("Пример окна","Sample window","Exemplu de fereastră") + " " + String($0.offset+1),minimized:false)
     }
     let panel = ClassicPanel()
     panel.show(entries,min(1,entries.count-1),on:NSScreen.screens[0])

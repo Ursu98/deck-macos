@@ -99,7 +99,7 @@ struct Spaces {
                 guard let id=s["ManagedSpaceID"] as? UInt64 else { continue }
                 let full = (s["type"] as? Int) == 4
                 if !full { n += 1 }
-                all.append(Desktop(id:id,label:full ? tr("Полный экран"):"Рабочий стол \(n)",visible:id==active,full:full,display:display["Display Identifier"] as? String ?? ""))
+                all.append(Desktop(id:id,label:full ? tr("Полный экран"):loc("Рабочий стол","Desktop","Desktop") + " " + String(n),visible:id==active,full:full,display:display["Display Identifier"] as? String ?? ""))
             }
         }
     }

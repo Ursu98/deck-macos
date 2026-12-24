@@ -3,7 +3,12 @@ import Cocoa
 
 func on(_ key:String)->Bool {defaults.bool(forKey:key)}
 func loc(_ ru:String,_ en:String,_ ro:String)->String {
-    switch defaults.string(forKey:"language") {case "en":return en;case "ro":return ro;default:return ru}
+    let code = defaults.string(forKey:"language") ?? "en"
+    if code == "ru" { return ru }
+    if code == "ro" { return ro }
+    guard code != "en", let index = DeckLanguages.codes.firstIndex(of:code),
+          let row = DeckLanguages.translations[en] else { return en }
+    return row[index]
 }
 func flag(_ key:String)->Binding<Bool> {
     Binding(get:{on(key)},set:{defaults.set($0,forKey:key)})

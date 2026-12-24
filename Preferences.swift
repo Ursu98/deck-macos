@@ -53,7 +53,7 @@ struct Preferences: View {
         (loc("Клавиатура","Keyboard","Tastatură"),"keyboard"),
         (tr("Правила"),"line.3.horizontal.decrease.circle"),
         (tr("Поиск"),"magnifyingglass"),
-        ("Sidebar","sidebar.right"),
+        (loc("Боковая панель","Sidebar","Bară laterală"),"sidebar.right"),
         (loc("Мышь и трекпад","Mouse & trackpad","Mouse și trackpad"),"computermouse"),
         (tr("О программе"),"info.circle"),
     ] }
@@ -62,7 +62,7 @@ struct Preferences: View {
     }
     func slider(_ name:String,_ v:Binding<CGFloat>,_ range:ClosedRange<CGFloat>,_ step:CGFloat = 1) -> some View {
         HStack {
-            Text(name).frame(width:165,alignment:.leading)
+            Text(name).lineLimit(2).minimumScaleFactor(0.85).frame(width:165,alignment:.leading)
             Slider(value:v,in:range,step:step).labelsHidden()
             Text(step < 1 ? "\(Int((v.wrappedValue*100).rounded())) %" : "\(Int(v.wrappedValue)) pt")
                 .monospacedDigit().frame(width:62,alignment:.trailing)
@@ -91,7 +91,7 @@ struct Preferences: View {
                     Button {page=i} label:{
                         HStack(spacing:9) {
                             badge(i)
-                            Text(sections[i].0).fontWeight(page==i ? .medium : .regular)
+                            Text(sections[i].0).lineLimit(2).minimumScaleFactor(0.85).fontWeight(page==i ? .medium : .regular)
                             Spacer()
                         }.padding(.horizontal,10).frame(height:37)
                         .foregroundStyle(page==i && light ? Color.white : Color.primary)
@@ -121,6 +121,7 @@ struct Preferences: View {
             }
         }.toggleStyle(DeckSwitch()).tint(Color.accentColor)
         .frame(width:820,height:640).background(canvas)
+        .onChange(of:language) { pilot.refreshLanguage() }
     }
 
     @ViewBuilder var content:some View {
@@ -154,7 +155,7 @@ struct Preferences: View {
                 Button(loc("Проверить","Test","Testează")) {ScrollFeedback.sample()}
             }
             Picker(loc("Сила отклика","Haptic strength","Intensitate"),selection:$strength) {
-                Text(loc("Лёгкий","Light","Ușor")).tag(0)
+                Text(loc("Лёгкий","Gentle","Ușor")).tag(0)
                 Text(loc("Средний","Medium","Mediu")).tag(1)
                 Text(loc("Сильный","Strong","Puternic")).tag(2)
             }.pickerStyle(.segmented)
@@ -222,7 +223,7 @@ struct Preferences: View {
                 VStack(spacing:8) {
                     Image(nsImage:NSApp.applicationIconImage).resizable().frame(width:96,height:96)
                     Text("Deck").font(.title)
-                    Text(tr("Версия 0.7")).foregroundStyle(.secondary)
+                    Text(tr("Версия") + " " + (Bundle.main.object(forInfoDictionaryKey:"CFBundleShortVersionString") as? String ?? "1.0.15")).foregroundStyle(.secondary)
                 }.frame(maxWidth:.infinity).padding(.vertical,40)
             }
                 }
