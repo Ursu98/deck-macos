@@ -1,6 +1,8 @@
-<h1 align="center">Deck for macOS</h1>
+<h1 align="center"><a href="https://deck-macos.app/">Deck for macOS</a></h1>
 
 <p align="center">
+  <a href="https://deck-macos.app/"><strong>deck-macos.app</strong></a> · <a href="https://deck-macos.app/#studio">Try the interactive demo</a>
+  <br><br>
   <a href="https://github.com/Ursu98/deck-macos/releases/download/v1.0.14/Deck-1.0.14-universal.dmg"><img src="download.svg" alt="Download Deck 1.0.14 for macOS (universal DMG)" width="328"></a>
   <br>
   <strong>1.0.14 · macOS 14+ · Apple silicon and Intel</strong>
