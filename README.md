@@ -3,11 +3,11 @@
 <p align="center">
   <a href="https://deck-macos.app/"><strong>deck-macos.app</strong></a> · <a href="https://deck-macos.app/#studio">Try the interactive demo</a>
   <br><br>
-  <a href="https://github.com/Ursu98/deck-macos/releases/download/v1.0.14/Deck-1.0.14-universal.dmg"><img src="download.svg" alt="Download Deck 1.0.14 for macOS (universal DMG)" width="328"></a>
+  <a href="https://github.com/Ursu98/deck-macos/releases/download/v1.0.15/Deck-1.0.15-universal.dmg"><img src="download.svg" alt="Download Deck 1.0.15 for macOS (universal DMG)" width="328"></a>
   <br>
-  <strong>1.0.14 · macOS 14+ · Apple silicon and Intel</strong>
+  <strong>1.0.15 · macOS 14+ · Apple silicon and Intel</strong>
   <br>
-  <a href="#install-deck">Install</a> · <a href="#if-macos-blocks-deck">Blocked by macOS?</a> · <a href="https://github.com/Ursu98/deck-macos/releases/tag/v1.0.14">Release notes and SHA-256</a>
+  <a href="#install-deck">Install</a> · <a href="#if-macos-blocks-deck">Blocked by macOS?</a> · <a href="https://github.com/Ursu98/deck-macos/releases/tag/v1.0.15">Release notes and SHA-256</a>
 </p>
 
 Switch directly to a window, even when several belong to the same app. Hold **⌘**, press **Tab**, then type part of a window title. Release **⌘** to switch or press **Esc** to cancel.
@@ -40,7 +40,13 @@ Leave Gatekeeper enabled. If macOS reports malware or says the app is damaged, s
 | Sidebar | Point to a screen edge, organize groups, pin apps or jump to numbered windows. |
 | Trackpad | Start with two fingers inside the same configured corner, slide and lift. Set the corner size, travel and feedback in Settings. |
 
-Use **Shift** to cycle backwards. Use **⌘ + grave accent** to cycle within one app. Settings include customizable shortcuts, filters, search aliases, optional typo matching and a separate Option-Tab mode. The interface supports English, Russian and Romanian.
+Use **Shift** to cycle backwards. Use **⌘ + grave accent** to cycle within one app. Settings include customizable shortcuts, filters, search aliases, optional typo matching and a separate Option-Tab mode.
+
+## Interface languages
+
+Choose **Settings → General → Language** to switch between 13 languages without restarting Deck. The menu bar and settings window update immediately.
+
+English, Russian, Romanian, German, Spanish, French, Italian, Brazilian Portuguese, Polish, Turkish, Simplified Chinese, Japanese and Korean.
 
 ## Build from source
 
