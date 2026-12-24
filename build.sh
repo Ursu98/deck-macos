@@ -20,8 +20,8 @@ cat > "$app/Contents/Info.plist" <<'PLIST'
 <key>CFBundleName</key><string>Deck</string>
 <key>CFBundleDisplayName</key><string>Deck</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>32</string>
-<key>CFBundleShortVersionString</key><string>1.0.14</string>
+<key>CFBundleVersion</key><string>33</string>
+<key>CFBundleShortVersionString</key><string>1.0.15</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string>
 <key>LSUIElement</key><true/>
 </dict></plist>
