@@ -1,0 +1,6 @@
+#!/bin/bash
+set -e
+./qbuild
+open "$PWD/PilotFixture.app"
+sleep 1
+./PilotRunner --test

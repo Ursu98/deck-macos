@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+swiftc -swift-version 5 -target "$(uname -m)"-apple-macosx14.0 main.swift Preferences.swift Search.swift Sidebar.swift Thumbnails.swift Modes.swift Trackpad.swift Service.swift -o PilotTest
+if [[ "${1:-}" == "--compile-only" ]]; then exit 0; fi
+./PilotTest --test

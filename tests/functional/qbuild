@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+mkdir -p QA
+cp main.swift QA/main.swift
+sed -i '' '/^let pilot = Pilot()/a\
+if CommandLine.arguments.contains("--test"){runQA(pilot);exit(0)}
+' QA/main.swift
+swiftc -swift-version 5 -D QA QA/main.swift Preferences.swift Search.swift Sidebar.swift Thumbnails.swift Modes.swift Trackpad.swift Service.swift QA.swift -o PilotRunner

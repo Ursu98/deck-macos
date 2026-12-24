@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="394" viewBox="0 0 1080 394" role="img" aria-label="Deck Classic example search for Launch">
+<defs>
+<linearGradient id="base" x2="1" y2="1"><stop stop-color="#17194e"/><stop offset=".48" stop-color="#415dd6"/><stop offset="1" stop-color="#fb9878"/></linearGradient>
+<linearGradient id="wave" x2=".8" y2=".4"><stop stop-color="#53cbfc"/><stop offset="1" stop-color="#6937c7"/></linearGradient>
+<clipPath id="clip"><rect width="1080" height="394" rx="30"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+<path fill="url(#base)" d="M0 0H1080V394H0Z"/>
+<path fill="url(#wave)" d="M0 330C400 220 550 370 1080 10V80C650 460 200 270 0 540Z"/>
+<path fill="#12112b" opacity=".24" d="M0 0H785Q250 140 0 268Z"/>
+<rect x="147" y="76" width="786" height="260" rx="25" fill="#151133" opacity=".23"/>
+<rect x="147" y="64" width="786" height="258" rx="24" fill="#171b30" fill-opacity=".95" stroke="#ffffff" stroke-opacity=".24"/>
+<path fill="#165ada" d="M148 183H932V244H148Z"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" font-size="23" fill="white">
+<text x="182" y="111" font-size="21">Search　 Launch　 ·　 3</text>
+<path d="M171 126H909" stroke="white" opacity=".16"/>
+<g opacity=".8"><text x="184" y="164">F</text><text x="184" y="222">N</text><text x="184" y="282">M</text></g>
+<g text-anchor="end"><text x="373" y="164">Files</text><text x="373" y="222">Notes</text><text x="373" y="282">Mail</text></g>
+<rect x="396" y="138" width="32" height="32" rx="8" fill="#52c4ff"/><rect x="396" y="196" width="32" height="32" rx="8" fill="#ffce52"/><rect x="396" y="256" width="32" height="32" rx="8" fill="#ad87ff"/>
+<path d="M402 151h8l3 3h9v9h-20Z M403 206h18v3h-18z M403 213h13v3h-13z" fill="white"/>
+<path d="M402 266h20v13h-20z M402 266l10 8 10-8" fill="none" stroke="white" stroke-width="2"/>
+<text x="449" y="164">Launch assets</text><text x="449" y="222">Launch checklist</text><text x="449" y="282">Re: Launch date</text>
+</g></g></svg>
