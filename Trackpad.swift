@@ -232,9 +232,10 @@ struct TrackpadDiagram:View {
                         .frame(width:11,height:11).frame(width:26,height:26).contentShape(Rectangle())
                         .position(x:right ? size.width-w:w,y:h)
                         .gesture(DragGesture(minimumDistance:1,coordinateSpace:.named("pad")).onChanged { drag in
-                            let x=drag.location.x/size.width
+                            let x=Double(drag.location.x/size.width)
+                            let y=Double(drag.location.y/size.height)
                             width=min(50,max(5,((right ? 1-x:x)*100).rounded()))
-                            depth=min(40,max(3,(drag.location.y/size.height*100).rounded()))
+                            depth=min(40,max(3,(y*100).rounded()))
                         })
                 }
             }.coordinateSpace(name:"pad").clipShape(box)
