@@ -40,7 +40,11 @@ Quit any other window switcher before trying Deck. Choose one stable location fo
 
 See [privacy and removal](PRIVACY.md), [contributing and tests](CONTRIBUTING.md), [security reports](SECURITY.md) and [release notes](CHANGELOG.md).
 
-<!-- SUPPORT -->
+## Support Deck
+
+☕ [Buy me a coffee via PayPal](https://paypal.me/BearMD98)
+
+Deck is free. Contributions are optional and help support development.
 
 ## License
 
