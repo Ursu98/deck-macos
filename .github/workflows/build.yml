@@ -1,10 +1,19 @@
 name: Build
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      apple_silicon:
+        description: Use an Apple Silicon runner instead of Intel
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   universal:
-    runs-on: macos-15
+    # Both hosts cross-compile and verify arm64 and x86_64.
+    runs-on: ${{ inputs.apple_silicon && 'macos-15' || 'macos-15-intel' }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
